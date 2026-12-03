@@ -1,0 +1,6 @@
+{
+  "name": "GHOLAMIAN — Menswear House",
+  "description": "Tailored menswear, architectural outerwear, and signature scents from Gholamian. English editorial campaign with Persian RTL shopping experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plaster: #eae5dc;
+  --color-plaster-deep: #dfd8cc;
+  --color-stone: #f4f0e8;
+  --color-obsidian: #171614;
+  --color-charcoal: #24221f;
+  --color-muted: #5c574f;
+  --color-bronze: #8b7152;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-persian: "Vazirmatn", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-plaster);
+    color: var(--color-obsidian);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-persian {
+  font-family: var(--font-persian);
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Warm limestone wall & diagonal sunlight architectural backdrop */
+.plaster-canvas {
+  background-color: #eae5dc;
+  background-image:
+    linear-gradient(126deg, rgba(255, 252, 245, 0.45) 0%, rgba(255, 252, 245, 0) 42%, rgba(23, 22, 20, 0.05) 70%, rgba(23, 22, 20, 0.09) 100%),
+    radial-gradient(ellipse at 24% 18%, rgba(255, 251, 244, 0.65) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 80%, rgba(192, 182, 166, 0.35) 0%, transparent 60%);
+}
+
+/* Smooth luxury micro-interaction defaults for inputs, selects, textareas, and buttons */
+@layer base {
+  input,
+  textarea,
+  select {
+    transition:
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: #171614;
+    box-shadow: 0 0 0 1px rgba(23, 22, 20, 0.35);
+  }
+
+  button,
+  a {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171614 !important;
+  }
+}
+
